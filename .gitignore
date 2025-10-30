@@ -41,3 +41,5 @@
 
 # Optional: build output from docs or tools
 **/docs-out/
+
+*storybook.log

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, CSSProperties } from 'react';
 
 // Types for form configuration
 export interface FormField {
@@ -16,6 +16,243 @@ export interface FormField {
   };
   defaultValue?: any;
 }
+
+// Inline styles
+const styles = {
+  form: {
+    width: '100%',
+    maxWidth: '600px',
+    margin: '0 auto',
+    padding: '24px',
+    borderRadius: '8px',
+    backgroundColor: '#ffffff',
+    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+  } as CSSProperties,
+  
+  formField: {
+    marginBottom: '20px',
+  } as CSSProperties,
+  
+  formFieldError: {
+    marginBottom: '20px',
+  } as CSSProperties,
+  
+  label: {
+    display: 'block',
+    marginBottom: '8px',
+    fontSize: '14px',
+    fontWeight: 500,
+    color: '#333333',
+  } as CSSProperties,
+  
+  input: {
+    width: '100%',
+    padding: '10px 12px',
+    fontSize: '14px',
+    border: '1px solid #d1d5db',
+    borderRadius: '6px',
+    outline: 'none',
+    transition: 'border-color 0.2s, box-shadow 0.2s',
+    boxSizing: 'border-box',
+  } as CSSProperties,
+  
+  inputFocus: {
+    borderColor: '#3b82f6',
+    boxShadow: '0 0 0 3px rgba(59, 130, 246, 0.1)',
+  } as CSSProperties,
+  
+  inputError: {
+    borderColor: '#ef4444',
+  } as CSSProperties,
+  
+  textarea: {
+    width: '100%',
+    padding: '10px 12px',
+    fontSize: '14px',
+    border: '1px solid #d1d5db',
+    borderRadius: '6px',
+    outline: 'none',
+    transition: 'border-color 0.2s, box-shadow 0.2s',
+    minHeight: '100px',
+    resize: 'vertical',
+    fontFamily: 'inherit',
+    boxSizing: 'border-box',
+  } as CSSProperties,
+  
+  select: {
+    width: '100%',
+    padding: '10px 12px',
+    fontSize: '14px',
+    border: '1px solid #d1d5db',
+    borderRadius: '6px',
+    outline: 'none',
+    transition: 'border-color 0.2s, box-shadow 0.2s',
+    backgroundColor: '#ffffff',
+    cursor: 'pointer',
+    boxSizing: 'border-box',
+  } as CSSProperties,
+  
+  checkboxField: {
+    display: 'flex',
+    alignItems: 'center',
+    marginBottom: '20px',
+  } as CSSProperties,
+  
+  checkbox: {
+    width: '18px',
+    height: '18px',
+    marginRight: '8px',
+    cursor: 'pointer',
+  } as CSSProperties,
+  
+  checkboxLabel: {
+    marginBottom: '0',
+    fontSize: '14px',
+    fontWeight: 400,
+    color: '#333333',
+    cursor: 'pointer',
+  } as CSSProperties,
+  
+  errorMessage: {
+    marginTop: '6px',
+    fontSize: '13px',
+    color: '#ef4444',
+  } as CSSProperties,
+  
+  formActions: {
+    display: 'flex',
+    gap: '12px',
+    justifyContent: 'flex-end',
+    marginTop: '24px',
+  } as CSSProperties,
+  
+  button: {
+    padding: '10px 24px',
+    fontSize: '14px',
+    fontWeight: 500,
+    borderRadius: '6px',
+    border: 'none',
+    cursor: 'pointer',
+    transition: 'all 0.2s',
+    outline: 'none',
+  } as CSSProperties,
+  
+  buttonPrimary: {
+    backgroundColor: '#3b82f6',
+    color: '#ffffff',
+  } as CSSProperties,
+  
+  buttonPrimaryHover: {
+    backgroundColor: '#2563eb',
+  } as CSSProperties,
+  
+  buttonSecondary: {
+    backgroundColor: '#f3f4f6',
+    color: '#374151',
+  } as CSSProperties,
+  
+  buttonSecondaryHover: {
+    backgroundColor: '#e5e7eb',
+  } as CSSProperties,
+  
+  buttonDisabled: {
+    opacity: 0.6,
+    cursor: 'not-allowed',
+  } as CSSProperties,
+  
+  stepIndicator: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: '32px',
+    position: 'relative',
+  } as CSSProperties,
+  
+  stepperStep: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    flex: 1,
+    position: 'relative',
+  } as CSSProperties,
+  
+  stepperCircle: {
+    width: '40px',
+    height: '40px',
+    borderRadius: '50%',
+    border: '2px solid #d1d5db',
+    backgroundColor: '#ffffff',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: '14px',
+    fontWeight: 600,
+    color: '#6b7280',
+    marginBottom: '8px',
+    transition: 'all 0.3s',
+    zIndex: 1,
+  } as CSSProperties,
+  
+  stepperCircleActive: {
+    borderColor: '#3b82f6',
+    backgroundColor: '#3b82f6',
+    color: '#ffffff',
+  } as CSSProperties,
+  
+  stepperCircleCompleted: {
+    borderColor: '#10b981',
+    backgroundColor: '#10b981',
+    color: '#ffffff',
+  } as CSSProperties,
+  
+  stepperTitle: {
+    fontSize: '12px',
+    fontWeight: 500,
+    color: '#6b7280',
+    textAlign: 'center',
+  } as CSSProperties,
+  
+  stepperTitleActive: {
+    color: '#3b82f6',
+  } as CSSProperties,
+  
+  stepperBar: {
+    position: 'absolute',
+    top: '20px',
+    left: '50%',
+    width: '100%',
+    height: '2px',
+    backgroundColor: '#d1d5db',
+    zIndex: 0,
+  } as CSSProperties,
+  
+  stepperBarCompleted: {
+    backgroundColor: '#10b981',
+  } as CSSProperties,
+  
+  formNavigation: {
+    marginTop: '24px',
+  } as CSSProperties,
+  
+  navButtons: {
+    display: 'flex',
+    gap: '12px',
+    justifyContent: 'space-between',
+  } as CSSProperties,
+  
+  stepCounter: {
+    textAlign: 'center',
+    marginTop: '16px',
+    fontSize: '13px',
+    color: '#6b7280',
+  } as CSSProperties,
+  
+  loading: {
+    position: 'relative',
+    pointerEvents: 'none',
+    opacity: 0.6,
+  } as CSSProperties,
+};
 
 export interface FormConfig {
   fields: FormField[];
@@ -143,21 +380,6 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
     }
 
     return null;
-  };
-
-  // Validate all fields
-  const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
-    
-    fields.forEach(field => {
-      const error = validateField(field, formData[field.name]);
-      if (error) {
-        newErrors[field.name] = error;
-      }
-    });
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
   };
 
   // Handle input change
@@ -294,6 +516,10 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
             value={value}
             placeholder={placeholder}
             onChange={(e) => handleChange(name, e.target.value)}
+            style={{
+              ...styles.textarea,
+              ...(hasError ? styles.inputError : {}),
+            }}
           />
         );
         break;
@@ -304,6 +530,10 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
             {...commonProps}
             value={value}
             onChange={(e) => handleChange(name, e.target.value)}
+            style={{
+              ...styles.select,
+              ...(hasError ? styles.inputError : {}),
+            }}
           >
             <option value="">{placeholder || `Select ${label}`}</option>
             {options?.map(option => (
@@ -316,15 +546,21 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
         break;
 
       case 'checkbox':
-        inputElement = (
-          <input
-            {...commonProps}
-            type="checkbox"
-            checked={Boolean(value)}
-            onChange={(e) => handleChange(name, e.target.checked)}
-          />
+        return (
+          <div key={name} style={styles.checkboxField}>
+            <input
+              {...commonProps}
+              type="checkbox"
+              checked={Boolean(value)}
+              onChange={(e) => handleChange(name, e.target.checked)}
+              style={styles.checkbox}
+            />
+            <label htmlFor={name} style={styles.checkboxLabel}>
+              {label}
+              {required && <span style={{ color: '#ef4444' }}> *</span>}
+            </label>
+          </div>
         );
-        break;
 
       default:
         inputElement = (
@@ -334,6 +570,10 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
             value={value}
             placeholder={placeholder}
             onChange={(e) => handleChange(name, e.target.value)}
+            style={{
+              ...styles.input,
+              ...(hasError ? styles.inputError : {}),
+            }}
           />
         );
     }
@@ -341,14 +581,14 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
     return (
       <div 
         key={name} 
-        className={`form-field ${hasError ? 'error' : ''} ${type === 'checkbox' ? 'checkbox-field' : ''}`}
+        style={hasError ? styles.formFieldError : styles.formField}
       >
-        <label htmlFor={name}>
+        <label htmlFor={name} style={styles.label}>
           {label}
-          {required && <span style={{ color: '#f44336' }}> *</span>}
+          {required && <span style={{ color: '#ef4444' }}> *</span>}
         </label>
         {inputElement}
-        {hasError && <div className="error-message">{errors[name]}</div>}
+        {hasError && <div style={styles.errorMessage}>{errors[name]}</div>}
       </div>
     );
   };
@@ -357,17 +597,37 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
   const renderStepIndicator = () => {
     if (!isMultiStep || !props.showStepIndicator) return null;
     return (
-      <div className="step-indicator stepper-horizontal">
+      <div style={styles.stepIndicator}>
         {steps!.map((step, idx) => (
           <div
             key={idx}
-            className={`stepper-step${idx === currentStep ? ' active' : ''}${idx < currentStep ? ' completed' : ''}`}
+            style={styles.stepperStep}
           >
-            <div className="stepper-circle">
-              {idx < currentStep ? <span>&#10003;</span> : idx + 1}
+            <div 
+              style={{
+                ...styles.stepperCircle,
+                ...(idx === currentStep ? styles.stepperCircleActive : {}),
+                ...(idx < currentStep ? styles.stepperCircleCompleted : {}),
+              }}
+            >
+              {idx < currentStep ? <span>✓</span> : idx + 1}
             </div>
-            <div className="stepper-title">{step.title}</div>
-            {idx < steps!.length - 1 && <div className="stepper-bar" />}
+            <div 
+              style={{
+                ...styles.stepperTitle,
+                ...(idx === currentStep ? styles.stepperTitleActive : {}),
+              }}
+            >
+              {step.title}
+            </div>
+            {idx < steps!.length - 1 && (
+              <div 
+                style={{
+                  ...styles.stepperBar,
+                  ...(idx < currentStep ? styles.stepperBarCompleted : {}),
+                }}
+              />
+            )}
           </div>
         ))}
       </div>
@@ -378,18 +638,31 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
   const renderNavigation = () => {
     if (!isMultiStep) {
       return (
-        <div className="form-actions">
+        <div style={styles.formActions}>
           {props.showReset && (
-            <button type="button" className="btn btn-secondary" onClick={handleReset} disabled={props.loading}>
+            <button 
+              type="button" 
+              style={{
+                ...styles.button,
+                ...styles.buttonSecondary,
+                ...(props.loading ? styles.buttonDisabled : {}),
+              }}
+              onClick={handleReset} 
+              disabled={props.loading}
+            >
               {props.resetLabel || 'Reset'}
             </button>
           )}
           <button
             type="submit"
-            className="btn btn-primary"
+            style={{
+              ...styles.button,
+              ...styles.buttonPrimary,
+              ...(props.loading ? styles.buttonDisabled : {}),
+            }}
             disabled={props.loading}
           >
-            {props.loading ? '' : props.submitLabel || 'Submit'}
+            {props.loading ? 'Loading...' : props.submitLabel || 'Submit'}
           </button>
         </div>
       );
@@ -397,33 +670,64 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
     const isFirstStep = currentStep === 0;
     const isLastStep = currentStep === totalSteps - 1;
     return (
-      <div className="form-navigation">
-        <div className="nav-buttons">
+      <div style={styles.formNavigation}>
+        <div style={styles.navButtons}>
           {!isFirstStep && (
-            <button type="button" className="btn btn-secondary" onClick={handlePrevious} disabled={props.loading}>
+            <button 
+              type="button" 
+              style={{
+                ...styles.button,
+                ...styles.buttonSecondary,
+                ...(props.loading ? styles.buttonDisabled : {}),
+              }}
+              onClick={handlePrevious} 
+              disabled={props.loading}
+            >
               {props.previousLabel || 'Previous'}
             </button>
           )}
           {props.showReset && (
-            <button type="button" className="btn btn-secondary" onClick={handleReset} disabled={props.loading}>
+            <button 
+              type="button" 
+              style={{
+                ...styles.button,
+                ...styles.buttonSecondary,
+                ...(props.loading ? styles.buttonDisabled : {}),
+              }}
+              onClick={handleReset} 
+              disabled={props.loading}
+            >
               {props.resetLabel || 'Reset'}
             </button>
           )}
           {!isLastStep ? (
-            <button type="button" className="btn btn-primary" onClick={handleNext} disabled={props.loading}>
+            <button 
+              type="button" 
+              style={{
+                ...styles.button,
+                ...styles.buttonPrimary,
+                ...(props.loading ? styles.buttonDisabled : {}),
+              }}
+              onClick={handleNext} 
+              disabled={props.loading}
+            >
               {props.nextLabel || 'Next'}
             </button>
           ) : (
             <button
               type="submit"
-              className="btn btn-primary"
+              style={{
+                ...styles.button,
+                ...styles.buttonPrimary,
+                ...(props.loading ? styles.buttonDisabled : {}),
+              }}
               disabled={props.loading}
             >
-              {props.loading ? '' : props.submitLabel || 'Submit'}
+              {props.loading ? 'Loading...' : props.submitLabel || 'Submit'}
             </button>
           )}
         </div>
-        <div className="step-counter">
+        <div style={styles.stepCounter}>
           Step {currentStep + 1} of {totalSteps}
         </div>
       </div>
@@ -434,17 +738,20 @@ const Form: React.FC<FormProps | MultiStepFormConfig> = (props) => {
   const renderFields = () => {
     if (isMultiStep) {
       return (
-        <div className="step-fields">
+        <div>
           {currentFields.map(renderField)}
         </div>
       );
     }
-    return <div className="form-fields">{fields.map(renderField)}</div>;
+    return <div>{fields.map(renderField)}</div>;
   };
 
   return (
     <form
-      className={`form ${props.className || ''} ${props.loading ? 'loading' : ''} ${isMultiStep ? 'multi-step-form' : ''}`}
+      style={{
+        ...styles.form,
+        ...(props.loading ? styles.loading : {}),
+      }}
       onSubmit={handleSubmit}
       noValidate
     >
